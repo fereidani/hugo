@@ -771,9 +771,6 @@ func (b *sourceFilesystemsBuilder) createOverlayFs(
 			} else if needsDefaultsIfNotset {
 				matrix = b.p.Cfg.DefaultContentsitesMatrix()
 			} else {
-				if needsDefaultsIfNotset {
-					matrixBuilder.WithDefaultsIfNotSet()
-				}
 				matrix = matrixBuilder.Build()
 			}
 

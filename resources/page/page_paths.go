@@ -183,7 +183,7 @@ func CreateTargetPaths(d TargetPathDescriptor) (tp TargetPaths) {
 
 		if hasSlash || !hasDot {
 			pb.Add(d.Type.BaseName + pb.fullSuffix)
-		} else if hasDot {
+		} else {
 			pb.fullSuffix = paths.Ext(d.URL)
 		}
 

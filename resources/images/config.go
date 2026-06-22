@@ -343,7 +343,7 @@ func DecodeImageConfig(options []string, defaults *config.ConfigNamespace[Imagin
 	}
 
 	usesSmartCrop := c.Anchor == SmartCropAnchor && (c.Action == ActionCrop || c.Action == ActionFill)
-	if smartCropVersionNumber > 0 && usesSmartCrop {
+	if usesSmartCrop {
 		options = append(options, strconv.Itoa(smartCropVersionNumber))
 	}
 
