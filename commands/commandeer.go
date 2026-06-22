@@ -74,6 +74,9 @@ func Execute(args []string) error {
 	}
 
 	if err != nil {
+		if cd == nil {
+			return err
+		}
 		if err == errHelp {
 			cd.CobraCommand.Help()
 			fmt.Println()
