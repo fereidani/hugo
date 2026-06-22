@@ -18,7 +18,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func applyDeployFlags(cmd *cobra.Command, r *rootCommand) {
+func applyDeployFlags(cmd *cobra.Command) {
 	cmd.ValidArgsFunction = cobra.NoFileCompletions
 	cmd.Flags().String("target", "", "target deployment from deployments section in config file; defaults to the first one")
 	_ = cmd.RegisterFlagCompletionFunc("target", cobra.NoFileCompletions)
