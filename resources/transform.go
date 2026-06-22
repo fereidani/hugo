@@ -284,7 +284,7 @@ func (r *resourceAdapter) Colors() ([]images.Color, error) {
 
 func (r *resourceAdapter) Key() string {
 	r.init(false, false)
-	return r.target.(resource.Identifier).Key()
+	return r.target.Key()
 }
 
 func (r *resourceAdapter) TransientKey() string {
@@ -298,10 +298,7 @@ func (r *resourceAdapter) targetPath() string {
 
 func (r *resourceAdapter) sourcePath() string {
 	r.init(false, false)
-	if sp, ok := r.target.(sourcePathProvider); ok {
-		return sp.sourcePath()
-	}
-	return ""
+	return r.target.sourcePath()
 }
 
 func (r *resourceAdapter) MediaType() media.Type {
@@ -316,7 +313,7 @@ func (r *resourceAdapter) Name() string {
 
 func (r *resourceAdapter) NameNormalized() string {
 	r.init(false, false)
-	return r.target.(resource.NameNormalizedProvider).NameNormalized()
+	return r.target.NameNormalized()
 }
 
 func (r *resourceAdapter) Params() hmaps.Params {
