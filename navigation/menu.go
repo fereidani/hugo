@@ -67,6 +67,9 @@ func (m *MenuEntry) URL() string {
 // SetPageValues sets the Page and URL values for this menu entry.
 func SetPageValues(m *MenuEntry, p Page) {
 	m.Page = p
+	if types.IsNil(p) {
+		return
+	}
 	if m.MenuConfig.Name == "" {
 		m.MenuConfig.Name = p.LinkTitle()
 	}
